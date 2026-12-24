@@ -408,6 +408,7 @@
 }
 
 .detailsToggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -422,8 +423,27 @@
   cursor: pointer;
 }
 
-.detailsToggle:hover {
+.detailsToggle::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 1px;
+  background-color: var(--accent-bronze);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.detailsToggle:hover,
+.detailsToggle:focus-visible {
   color: var(--accent-bronze);
+}
+
+.detailsToggle:hover::after,
+.detailsToggle:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .detailsCaret {
@@ -560,10 +580,18 @@
     border: 1px solid var(--border-hairline);
     border-radius: 18px;
     background-color: var(--surface-paper);
+    overflow: hidden;
   }
 
   .categoryThumbImg {
     aspect-ratio: 3 / 2;
+    transition: transform 600ms var(--ease-out-expo);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .categoryThumb:hover .categoryThumbImg {
+      transform: scale(1.03);
+    }
   }
 }
 

@@ -40,6 +40,8 @@
 }
 
 .headline {
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-display);
   font-size: clamp(2.125rem, 4vw, 3.35rem);
   font-weight: 500;
@@ -48,6 +50,17 @@
   color: var(--ink-espresso);
   max-width: 15ch;
   text-wrap: balance;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+
+.lineInner {
+  display: block;
 }
 
 .italicAccent {

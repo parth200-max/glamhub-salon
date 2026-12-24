@@ -30,6 +30,24 @@ export function ContactSection() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
+          "[data-visit-header]",
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: root,
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+
+        gsap.fromTo(
           "[data-visit-row]",
           { opacity: 0, y: 18 },
           {
@@ -88,15 +106,21 @@ export function ContactSection() {
       <div className="wrap">
         <div className={styles.grid}>
           <div className={styles.headerCol}>
-            <p className={`mono-meta ${styles.eyebrow}`}>07 / VISIT THE SALON</p>
-            <h2 id="visit-heading" className="section-heading">
+            <p className={`mono-meta ${styles.eyebrow}`} data-visit-header>
+              07 / VISIT THE SALON
+            </p>
+            <h2
+              id="visit-heading"
+              className="section-heading"
+              data-visit-header
+            >
               Visit us in <em className={styles.italicAccent}>GTB Nagar</em>
             </h2>
-            <p className="lead-copy">
+            <p className="lead-copy" data-visit-header>
               Find {SALON_INFO.publicBusinessName} in Sardar Nagar 4, Sion,
               Mumbai. Call or message on WhatsApp to confirm availability.
             </p>
-            <div className={styles.primaryActions}>
+            <div className={styles.primaryActions} data-visit-header>
               <a
                 href={SALON_INFO.links.googleMaps}
                 target="_blank"

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowRight,
   ArrowLeft,
@@ -30,6 +32,8 @@ import {
 } from "@/lib/booking";
 import styles from "./BookingSection.module.css";
 
+gsap.registerPlugin(ScrollTrigger);
+
 interface BookingSectionProps {
   selectedServiceId: string;
   onChangeService: (serviceId: string) => void;
@@ -57,6 +61,7 @@ export function BookingSection({
   const [highlightSelect, setHighlightSelect] = useState(false);
   const [phoneCopied, setPhoneCopied] = useState(false);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const serviceSelectRef = useRef<HTMLSelectElement>(null);
   const dateInputRef = useRef<HTMLInputElement>(null);
   const timeSelectRef = useRef<HTMLSelectElement>(null);
@@ -64,6 +69,36 @@ export function BookingSection({
   const phoneInputRef = useRef<HTMLInputElement>(null);
   const reviewHeadingRef = useRef<HTMLHeadingElement>(null);
   const resultPanelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          "[data-book-reveal]",
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: root,
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     if (focusTrigger > 0) {
@@ -205,13 +240,14 @@ export function BookingSection({
   return (
     <section
       id="book"
+      ref={sectionRef}
       className={styles.section}
       aria-labelledby="book-heading"
     >
       <div className="wrap">
         <div className={styles.grid}>
           {/* Left Column */}
-          <div className={styles.infoColumn}>
+          <div className={styles.infoColumn} data-book-reveal>
             <p className={`mono-meta ${styles.eyebrow}`}>06 / RESERVATIONS</p>
             <h2 id="book-heading" className="section-heading">
               Request an <em className={styles.italicAccent}>appointment</em>
@@ -283,7 +319,7 @@ export function BookingSection({
           </div>
 
           {/* Right Column: 3-Step Animated Card */}
-          <div className={styles.formColumn}>
+          <div className={styles.formColumn} data-book-reveal>
             <div className={styles.stepHeader}>
               <ol className={styles.stepIndicator} aria-label="Booking steps">
                 <li

@@ -89,8 +89,26 @@ export function GalleryPreview({ onSelectService }: GalleryPreviewProps) {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
+          "[data-lookbook-frame]",
+          { clipPath: "inset(100% 0% 0% 0%)", opacity: 0.9 },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            opacity: 1,
+            duration: 1.0,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "clipPath,opacity",
+            scrollTrigger: {
+              trigger: "[data-lookbook-grid]",
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+
+        gsap.fromTo(
           "[data-lookbook-card]",
-          { opacity: 0, y: 36 },
+          { opacity: 0, y: 28 },
           {
             opacity: 1,
             y: 0,
@@ -232,7 +250,7 @@ export function GalleryPreview({ onSelectService }: GalleryPreviewProps) {
                 className={styles.cardTall}
                 aria-label={`View ${item.badge}: ${item.title}`}
               >
-                <div className={styles.frameTall}>
+                <div className={styles.frameTall} data-lookbook-frame>
                   <picture className={styles.picture}>
                     <source
                       media="(max-width: 767px)"
@@ -255,7 +273,7 @@ export function GalleryPreview({ onSelectService }: GalleryPreviewProps) {
                     {item.badge}
                   </span>
                   <span className={`mono-meta ${styles.hoverTag}`} aria-hidden="true">
-                    VIEW LOOK &#8599;
+                    VIEW LOOK <span className={styles.hoverArrow}>&#8599;</span>
                   </span>
                 </div>
                 <div className={styles.cardMeta}>
@@ -280,7 +298,7 @@ export function GalleryPreview({ onSelectService }: GalleryPreviewProps) {
                   className={styles.cardWide}
                   aria-label={`View ${item.badge}: ${item.title}`}
                 >
-                  <div className={styles.frameWide}>
+                  <div className={styles.frameWide} data-lookbook-frame>
                     <picture className={styles.picture}>
                       <source
                         media="(max-width: 767px)"
@@ -301,6 +319,9 @@ export function GalleryPreview({ onSelectService }: GalleryPreviewProps) {
                     </picture>
                     <span className={`mono-meta ${styles.lookBadge}`}>
                       {item.badge}
+                    </span>
+                    <span className={`mono-meta ${styles.hoverTag}`} aria-hidden="true">
+                      VIEW LOOK <span className={styles.hoverArrow}>&#8599;</span>
                     </span>
                   </div>
                   <div className={styles.cardMeta}>

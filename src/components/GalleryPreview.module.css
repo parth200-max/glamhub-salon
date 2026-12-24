@@ -76,9 +76,11 @@
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cardTall:hover .image,
-.cardWide:hover .image {
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .cardTall:hover .image,
+  .cardWide:hover .image {
+    transform: scale(1.03);
+  }
 }
 
 .lookBadge {
@@ -111,10 +113,24 @@
     transform 240ms var(--ease-out-expo);
 }
 
+.hoverArrow {
+  display: inline-block;
+  transition: transform 240ms var(--ease-out-expo);
+}
+
 .cardTall:hover .hoverTag,
-.cardWide:hover .hoverTag {
+.cardWide:hover .hoverTag,
+.cardTall:focus-visible .hoverTag,
+.cardWide:focus-visible .hoverTag {
   opacity: 1;
   transform: translateY(0);
+}
+
+.cardTall:hover .hoverArrow,
+.cardWide:hover .hoverArrow,
+.cardTall:focus-visible .hoverArrow,
+.cardWide:focus-visible .hoverArrow {
+  transform: translate(3px, -3px);
 }
 
 .cardMeta {

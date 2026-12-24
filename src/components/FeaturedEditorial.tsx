@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "@phosphor-icons/react";
 import { EDITORIAL_ASSETS, type EditorialAssetId } from "@/data/media";
+import { revealImageWithClip } from "@/lib/motion";
 import type { ServiceCategoryId } from "@/data/services";
 import styles from "./FeaturedEditorial.module.css";
 
@@ -68,6 +69,7 @@ export function FeaturedEditorial({
 }: FeaturedEditorialProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const progressRailRef = useRef<HTMLSpanElement>(null);
+  const stickyViewportRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const prevIndexRef = useRef(0);
   const stickyLayerRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -109,22 +111,123 @@ export function FeaturedEditorial({
           }
         );
 
-        if (progressRailRef.current) {
-          gsap.fromTo(
-            progressRailRef.current,
-            { scaleY: 0 },
-            {
-              scaleY: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: "[data-chapters-col]",
-                start: "top 60%",
-                end: "bottom 60%",
-                scrub: 0.5,
+        // Animate service number, accent rule, and heading independently per chapter
+        chapters.forEach((chapter) => {
+          const indexEl = chapter.querySelector("[data-chapter-index]");
+          const ruleEl = chapter.querySelector("[data-chapter-rule]");
+          const titleEl = chapter.querySelector("[data-chapter-title]");
+          const bodyEl = chapter.querySelector("[data-chapter-copy]");
+
+          const chapterTl = gsap.timeline({
+            defaults: { ease: "power3.out" },
+            scrollTrigger: {
+              trigger: chapter,
+              start: "top 82%",
+              once: true,
+            },
+          });
+
+          if (indexEl) {
+            chapterTl.fromTo(
+              indexEl,
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0, duration: 0.5, clearProps: "transform,opacity" }
+            );
+          }
+          if (ruleEl) {
+            chapterTl.fromTo(
+              ruleEl,
+              { scaleX: 0 },
+              {
+                scaleX: 1,
+                transformOrigin: "left center",
+                duration: 0.55,
+                clearProps: "transform",
               },
-            }
+              "-=0.35"
+            );
+          }
+          if (titleEl) {
+            chapterTl.fromTo(
+              titleEl,
+              { opacity: 0, y: 20 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.7,
+                clearProps: "transform,opacity",
+              },
+              "-=0.4"
+            );
+          }
+          if (bodyEl) {
+            chapterTl.fromTo(
+              bodyEl,
+              { opacity: 0, y: 16 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.65,
+                clearProps: "transform,opacity",
+              },
+              "-=0.45"
+            );
+          }
+        });
+
+        const mm = gsap.matchMedia();
+
+        // Desktop: vertical progress track + subtle scroll-linked image scale
+        mm.add("(min-width: 1024px)", () => {
+          if (progressRailRef.current) {
+            gsap.fromTo(
+              progressRailRef.current,
+              { scaleY: 0 },
+              {
+                scaleY: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: "[data-chapters-col]",
+                  start: "top 60%",
+                  end: "bottom 60%",
+                  scrub: 0.5,
+                },
+              }
+            );
+          }
+
+          if (stickyViewportRef.current) {
+            gsap.fromTo(
+              stickyViewportRef.current,
+              { scale: 1 },
+              {
+                scale: 1.03,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: "[data-chapters-col]",
+                  start: "top 60%",
+                  end: "bottom 60%",
+                  scrub: 0.8,
+                },
+              }
+            );
+          }
+        });
+
+        // Mobile: stacked layout with soft clip-path reveal per image
+        mm.add("(max-width: 1023px)", () => {
+          const mobileFrames = gsap.utils.toArray<HTMLElement>(
+            "[data-mobile-pillar-media]"
           );
-        }
+          mobileFrames.forEach((frame) => {
+            revealImageWithClip(frame, {
+              trigger: frame,
+              start: "top 86%",
+              duration: 0.95,
+              scaleFrom: 1.05,
+            });
+          });
+        });
       }
     }, sectionRef);
 
@@ -180,7 +283,7 @@ export function FeaturedEditorial({
         <div className={styles.editorialGrid}>
           {/* Left Sticky Visual Viewport (Desktop) */}
           <div className={styles.stickyCol}>
-            <div className={styles.stickyViewport}>
+            <div ref={stickyViewportRef} className={styles.stickyViewport}>
               <div className={styles.counterBadge} aria-live="polite">
                 <span className="mono-meta">
                   {String(activeIndex + 1).padStart(2, "0")} / 03
@@ -248,7 +351,10 @@ export function FeaturedEditorial({
                   }`}
                 >
                   {/* Mobile Inline Visual (shown below 1024px) */}
-                  <div className={styles.mobileMedia}>
+                  <div
+                    className={styles.mobileMedia}
+                    data-mobile-pillar-media
+                  >
                     <picture className={styles.visualPicture}>
                       <source
                         media="(max-width: 767px)"
@@ -271,14 +377,25 @@ export function FeaturedEditorial({
 
                   <div className={styles.chapterBody}>
                     <div className={styles.chapterMeta}>
-                      <span className={`mono-meta ${styles.chapterIndex}`}>
+                      <span
+                        className={`mono-meta ${styles.chapterIndex}`}
+                        data-chapter-index
+                      >
                         {chapter.index}
                       </span>
-                      <span className={styles.accentRule} aria-hidden="true" />
+                      <span
+                        className={styles.accentRule}
+                        data-chapter-rule
+                        aria-hidden="true"
+                      />
                     </div>
 
-                    <h3 className={styles.chapterTitle}>{chapter.title}</h3>
-                    <p className="body-copy">{chapter.description}</p>
+                    <h3 className={styles.chapterTitle} data-chapter-title>
+                      {chapter.title}
+                    </h3>
+                    <p className="body-copy" data-chapter-copy>
+                      {chapter.description}
+                    </p>
 
                     <div className={styles.chapterActions}>
                       <button

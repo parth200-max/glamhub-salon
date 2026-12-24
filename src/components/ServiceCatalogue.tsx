@@ -17,6 +17,7 @@ import {
   SERVICES,
   type ServiceCategoryId,
 } from "@/data/services";
+import { revealImageWithClip } from "@/lib/motion";
 import { EditorialPicture } from "./EditorialPicture";
 import styles from "./ServiceCatalogue.module.css";
 
@@ -63,6 +64,7 @@ export function ServiceCatalogue({
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const searchInputId = useId();
   const menuListRef = useRef<HTMLDivElement>(null);
+  const hasInitialAnimatedRef = useRef(false);
 
   // Read initial ?category= from URL cleanly on mount
   useEffect(() => {
@@ -124,31 +126,77 @@ export function ServiceCatalogue({
     })).filter((group) => group.items.length > 0);
   }, [filteredServices]);
 
-  // Smooth GSAP ScrollTrigger.batch / row reflow when category filter or search updates
+  // Initial viewport-triggered reveals (headings, category masks, row batch)
+  // Avoids replaying the entire catalogue on every filter/search change.
   useEffect(() => {
     const root = menuListRef.current;
     if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      hasInitialAnimatedRef.current = true;
+      return;
+    }
+
+    if (hasInitialAnimatedRef.current) {
+      const raf = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    hasInitialAnimatedRef.current = true;
 
     const ctx = gsap.context(() => {
-      const rows = gsap.utils.toArray<HTMLElement>("[data-catalogue-row]");
-      if (rows.length === 0) return;
-
-      gsap.set(rows, { opacity: 0, y: 20 });
-      ScrollTrigger.batch(rows, {
-        start: "top 92%",
-        once: true,
-        onEnter: (batch) => {
-          gsap.to(batch, {
+      const headings = gsap.utils.toArray<HTMLElement>(
+        "[data-catalogue-heading]"
+      );
+      headings.forEach((heading) => {
+        gsap.fromTo(
+          heading,
+          { opacity: 0, y: 18 },
+          {
             opacity: 1,
             y: 0,
-            duration: 0.45,
-            stagger: 0.06,
+            duration: 0.65,
             ease: "power3.out",
             clearProps: "transform,opacity",
-          });
-        },
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 86%",
+              once: true,
+            },
+          }
+        );
       });
+
+      const thumbs = gsap.utils.toArray<HTMLElement>("[data-catalogue-thumb]");
+      thumbs.forEach((thumb) => {
+        revealImageWithClip(thumb, {
+          trigger: thumb,
+          start: "top 86%",
+          duration: 0.95,
+          scaleFrom: 1.05,
+        });
+      });
+
+      const rows = gsap.utils.toArray<HTMLElement>("[data-catalogue-row]");
+      if (rows.length > 0) {
+        gsap.set(rows, { opacity: 0, y: 18 });
+        ScrollTrigger.batch(rows, {
+          start: "top 90%",
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              stagger: 0.06,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            });
+          },
+        });
+      }
+
       ScrollTrigger.refresh();
     }, menuListRef);
 
@@ -459,7 +507,10 @@ export function ServiceCatalogue({
                     className={styles.categoryBlock}
                   >
                     {/* Left Sticky Category Card */}
-                    <div className={styles.categoryHeader}>
+                    <div
+                      className={styles.categoryHeader}
+                      data-catalogue-heading
+                    >
                       <span className={`mono-meta ${styles.categoryCountTag}`}>
                         {String(items.length).padStart(2, "0")}{" "}
                         {items.length === 1 ? "OFFERING" : "OFFERINGS"}
@@ -467,7 +518,10 @@ export function ServiceCatalogue({
                       <h3 className="sub-heading">{category.name}</h3>
                       <p className={styles.categorySummary}>{category.summary}</p>
                       {categoryAsset && (
-                        <div className={styles.categoryThumb}>
+                        <div
+                          className={styles.categoryThumb}
+                          data-catalogue-thumb
+                        >
                           <EditorialPicture
                             asset={categoryAsset}
                             sizesDesktop="320px"

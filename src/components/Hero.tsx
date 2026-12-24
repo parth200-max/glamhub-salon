@@ -16,8 +16,10 @@ export function Hero({ onBookClick }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineWrapRef = useRef<HTMLDivElement>(null);
   const archFrameRef = useRef<HTMLDivElement>(null);
+  const archPictureRef = useRef<HTMLElement>(null);
   const archImgRef = useRef<HTMLImageElement>(null);
   const swatchRailRef = useRef<HTMLDivElement>(null);
+  const scrollCueRef = useRef<HTMLDivElement>(null);
   const magneticBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -58,7 +60,7 @@ export function Hero({ onBookClick }: HeroProps) {
           0.1
         )
         .fromTo(
-          archImgRef.current,
+          archPictureRef.current,
           { scale: 1.08 },
           { scale: 1, duration: 1.15 },
           0.1
@@ -70,11 +72,12 @@ export function Hero({ onBookClick }: HeroProps) {
           0.35
         );
 
-      // 2. Desktop scrubbed parallax + subtle cursor quickTo tilt on arch frame
+      // 2. Scroll-linked parallax, subtle scale (1 -> 1.08), and headline fade
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px)", () => {
         gsap.to(headlineWrapRef.current, {
           yPercent: -12,
+          opacity: 0.15,
           ease: "none",
           scrollTrigger: {
             trigger: root,
@@ -84,17 +87,35 @@ export function Hero({ onBookClick }: HeroProps) {
           },
         });
 
-        gsap.to(archFrameRef.current, {
-          scale: 1.05,
-          opacity: 0.88,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.8,
-          },
-        });
+        gsap.fromTo(
+          archImgRef.current,
+          { scale: 1, y: 0 },
+          {
+            scale: 1.08,
+            y: -45,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          }
+        );
+
+        if (scrollCueRef.current) {
+          gsap.to(scrollCueRef.current, {
+            opacity: 0,
+            y: 12,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              start: "top top",
+              end: "22% top",
+              scrub: 0.5,
+            },
+          });
+        }
 
         if (archFrameRef.current && window.matchMedia("(pointer: fine)").matches) {
           const rotateXTo = gsap.quickTo(archFrameRef.current, "rotationX", {
@@ -127,6 +148,24 @@ export function Hero({ onBookClick }: HeroProps) {
             root.removeEventListener("mouseleave", onPointerLeave);
           };
         }
+      });
+
+      mm.add("(max-width: 1023px)", () => {
+        gsap.fromTo(
+          archImgRef.current,
+          { scale: 1, y: 0 },
+          {
+            scale: 1.04,
+            y: -24,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.7,
+            },
+          }
+        );
       });
     }, sectionRef);
 
@@ -224,7 +263,7 @@ export function Hero({ onBookClick }: HeroProps) {
           <div className={styles.archCausticRing} aria-hidden="true" />
 
           <div ref={archFrameRef} className={styles.archFrame}>
-            <picture className={styles.archPicture}>
+            <picture ref={archPictureRef} className={styles.archPicture}>
               <source
                 media="(max-width: 767px)"
                 srcSet="/images/editorial/gh-hero-arch-macro-600.webp 600w, /images/editorial/gh-hero-arch-macro-864.webp 864w"
@@ -276,7 +315,11 @@ export function Hero({ onBookClick }: HeroProps) {
       </div>
 
       {/* Vertical Scroll Cue */}
-      <div className={`wrap ${styles.scrollCueWrap}`} aria-hidden="true">
+      <div
+        ref={scrollCueRef}
+        className={`wrap ${styles.scrollCueWrap}`}
+        aria-hidden="true"
+      >
         <a href="#services" className={styles.scrollCue} tabIndex={-1}>
           <span className={styles.scrollLine} />
           <span className="mono-meta">SCROLL TO EXPLORE</span>
