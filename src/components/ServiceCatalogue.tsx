@@ -134,7 +134,7 @@ export function ServiceCatalogue({
       const rows = gsap.utils.toArray<HTMLElement>("[data-catalogue-row]");
       if (rows.length === 0) return;
 
-      gsap.set(rows, { opacity: 0, y: 12 });
+      gsap.set(rows, { opacity: 0, y: 20 });
       ScrollTrigger.batch(rows, {
         start: "top 92%",
         once: true,
@@ -142,17 +142,25 @@ export function ServiceCatalogue({
           gsap.to(batch, {
             opacity: 1,
             y: 0,
-            duration: 0.4,
-            stagger: 0.04,
+            duration: 0.45,
+            stagger: 0.06,
             ease: "power3.out",
             clearProps: "transform,opacity",
           });
         },
       });
+      ScrollTrigger.refresh();
     }, menuListRef);
 
     return () => ctx.revert();
   }, [activeCategory, debouncedQuery, viewMode]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 280);
+    return () => window.clearTimeout(timer);
+  }, [expandedIds]);
 
   const toggleDetails = (serviceId: string) => {
     setExpandedIds((prev) => ({

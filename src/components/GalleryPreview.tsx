@@ -74,7 +74,9 @@ const LOOKBOOK_ITEMS: LookbookItem[] = [
 
 export function GalleryPreview({ onSelectService }: GalleryPreviewProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const leftTallColRef = useRef<HTMLButtonElement>(null);
   const stackColRef = useRef<HTMLDivElement>(null);
+  const ribbonRef = useRef<HTMLDivElement>(null);
   const [activeLook, setActiveLook] = useState<LookbookItem | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
@@ -82,48 +84,83 @@ export function GalleryPreview({ onSelectService }: GalleryPreviewProps) {
     const root = sectionRef.current;
     if (!root) return;
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        "[data-lookbook-card]",
-        { opacity: 0, y: 36 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          stagger: 0.1,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: "[data-lookbook-grid]",
-            start: "top 82%",
-            once: true,
-          },
-        }
-      );
-
-      // Subtle differential parallax on desktop right stacked column
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        if (!stackColRef.current) return;
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
-          stackColRef.current,
-          { y: 18 },
+          "[data-lookbook-card]",
+          { opacity: 0, y: 36 },
           {
-            y: -18,
-            ease: "none",
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: "[data-lookbook-grid]",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
+              start: "top 82%",
+              once: true,
             },
           }
         );
+
+        if (ribbonRef.current) {
+          gsap.fromTo(
+            ribbonRef.current,
+            { scale: 0.98, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.65,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: ribbonRef.current,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+        }
+      });
+
+      // Differential column parallax on desktop
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        if (leftTallColRef.current) {
+          gsap.fromTo(
+            leftTallColRef.current,
+            { yPercent: 4 },
+            {
+              yPercent: -4,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "[data-lookbook-grid]",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1,
+              },
+            }
+          );
+        }
+
+        if (stackColRef.current) {
+          gsap.fromTo(
+            stackColRef.current,
+            { yPercent: -4 },
+            {
+              yPercent: 4,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "[data-lookbook-grid]",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1,
+              },
+            }
+          );
+        }
       });
     }, sectionRef);
 
@@ -183,11 +220,12 @@ export function GalleryPreview({ onSelectService }: GalleryPreviewProps) {
 
         {/* 4-Card Balanced Asymmetric Editorial Grid */}
         <div className={styles.lookbookGrid} data-lookbook-grid>
-          {tallLooks.map((item) => {
+          {tallLooks.map((item, idx) => {
             const asset = EDITORIAL_ASSETS[item.assetId];
             return (
               <button
                 key={item.id}
+                ref={idx === 0 ? leftTallColRef : undefined}
                 type="button"
                 data-lookbook-card
                 onClick={(e) => openLookModal(item, e.currentTarget)}
@@ -278,7 +316,7 @@ export function GalleryPreview({ onSelectService }: GalleryPreviewProps) {
         </div>
 
         {/* Consultation Callout Strip */}
-        <div className={styles.consultationRibbon}>
+        <div ref={ribbonRef} className={styles.consultationRibbon}>
           <div className={styles.ribbonCopy}>
             <div className={styles.ribbonEyebrow}>
               <span className={styles.bronzeDot} aria-hidden="true" />

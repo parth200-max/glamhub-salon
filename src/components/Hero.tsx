@@ -74,25 +74,25 @@ export function Hero({ onBookClick }: HeroProps) {
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px)", () => {
         gsap.to(headlineWrapRef.current, {
-          yPercent: -8,
+          yPercent: -12,
           ease: "none",
           scrollTrigger: {
             trigger: root,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.8,
           },
         });
 
         gsap.to(archFrameRef.current, {
-          yPercent: 5,
-          scale: 0.98,
+          scale: 1.05,
+          opacity: 0.88,
           ease: "none",
           scrollTrigger: {
             trigger: root,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.8,
           },
         });
 

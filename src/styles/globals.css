@@ -9,6 +9,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-height) + 16px);
+  font-family: var(--font-sans), sans-serif;
 }
 
 html.lenis,
@@ -34,7 +35,7 @@ body {
   margin: 0;
   background-color: var(--canvas-base);
   color: var(--ink-espresso);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -72,7 +73,9 @@ button,
 input,
 select,
 textarea {
-  font: inherit;
+  font-family: var(--font-sans), sans-serif;
+  font-size: inherit;
+  line-height: inherit;
   color: inherit;
   touch-action: manipulation;
 }
@@ -88,12 +91,12 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-display), serif;
+  font-weight: 500;
   color: var(--ink-espresso);
   margin: 0;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
   text-wrap: balance;
 }
 
@@ -136,31 +139,31 @@ p {
 
 /* Typography helpers */
 .display-xl {
-  font-family: var(--font-display);
-  font-size: clamp(3.25rem, 6.8vw, 6rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
+  font-family: var(--font-display), serif;
+  font-size: clamp(3rem, 6.4vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
 }
 
 .section-heading {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
+  font-family: var(--font-display), serif;
+  font-size: clamp(2.125rem, 4vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
 }
 
 .sub-heading {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.3vw, 1.875rem);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.12;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .lead-copy {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), sans-serif;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.6;
   color: var(--ink-muted);
@@ -168,7 +171,7 @@ p {
 }
 
 .body-copy {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--ink-muted);
@@ -176,9 +179,9 @@ p {
 }
 
 .mono-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.6875rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;

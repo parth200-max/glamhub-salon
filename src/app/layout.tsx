@@ -1,30 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Instrument_Serif,
-  DM_Sans,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
 import "@/styles/globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const display = Fraunces({
   subsets: ["latin"],
-  weight: ["400"],
   style: ["normal", "italic"],
-  variable: "--font-instrument",
+  axes: ["SOFT", "opsz"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const mono = Space_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
+  weight: ["400", "700"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -55,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${dmSans.variable} ${jetbrains.variable}`}
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
       <body>
         <div className="film-grain-overlay" aria-hidden="true" />

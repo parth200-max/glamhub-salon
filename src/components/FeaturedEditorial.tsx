@@ -120,7 +120,7 @@ export function FeaturedEditorial({
                 trigger: "[data-chapters-col]",
                 start: "top 60%",
                 end: "bottom 60%",
-                scrub: true,
+                scrub: 0.5,
               },
             }
           );
@@ -151,7 +151,7 @@ export function FeaturedEditorial({
       { clipPath: "inset(0% 0% 0% 0%)", duration: 0.65 }
     );
     if (img) {
-      tl.fromTo(img, { scale: 1.05 }, { scale: 1, duration: 0.85 }, 0);
+      tl.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 0.85 }, 0);
     }
 
     return () => {

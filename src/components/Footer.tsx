@@ -1,12 +1,53 @@
-import { ArrowUp } from "@phosphor-icons/react/dist/ssr";
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUp } from "@phosphor-icons/react";
 import { NAV_ITEMS, SALON_INFO } from "@/data/salon";
 import styles from "./Footer.module.css";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = footerRef.current;
+    if (!root || !wordmarkRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          wordmarkRef.current,
+          { yPercent: 20 },
+          {
+            yPercent: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: 0.8,
+            },
+          }
+        );
+      });
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <footer className={styles.footer}>
+    <footer ref={footerRef} className={styles.footer}>
       <div className="wrap">
-        <div className={styles.wordmarkBanner} aria-hidden="true">
+        <div
+          ref={wordmarkRef}
+          className={styles.wordmarkBanner}
+          aria-hidden="true"
+        >
           GlamHub
         </div>
 

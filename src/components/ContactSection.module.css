@@ -38,11 +38,21 @@
 }
 
 .detailItem {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
   padding-block: 22px;
-  border-bottom: 1px solid var(--border-hairline);
+}
+
+.rowRule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--border-hairline);
+  transform-origin: left center;
 }
 
 .detailLabel {
@@ -98,7 +108,9 @@
 }
 
 .detailPrimary {
-  font-size: 1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-espresso);
 }
 

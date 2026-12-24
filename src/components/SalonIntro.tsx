@@ -11,59 +11,94 @@ gsap.registerPlugin(ScrollTrigger);
 export function SalonIntro() {
   const sectionRef = useRef<HTMLElement>(null);
   const mediaContainerRef = useRef<HTMLElement>(null);
+  const hairlineRef = useRef<HTMLSpanElement>(null);
   const haircutAsset = EDITORIAL_ASSETS["GH-02"];
 
   useEffect(() => {
     const root = sectionRef.current;
     if (!root) return;
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReduced) {
-      return;
-    }
-
     const ctx = gsap.context(() => {
-      // One-shot staggered entrance for the text column
-      gsap.fromTo(
-        "[data-intro-reveal]",
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: root,
-            start: "top 78%",
-            once: true,
-          },
-        }
-      );
-
-      // Gentle yPercent parallax on the image container on desktop
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        if (!mediaContainerRef.current) return;
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        if (hairlineRef.current) {
+          gsap.fromTo(
+            hairlineRef.current,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              duration: 0.8,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: root,
+                start: "top 82%",
+                once: true,
+              },
+            }
+          );
+        }
+
         gsap.fromTo(
-          mediaContainerRef.current,
-          { yPercent: 4 },
+          "[data-intro-reveal]",
+          { y: 28, opacity: 0 },
           {
-            yPercent: -4,
-            ease: "none",
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: root,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
+              start: "top 80%",
+              once: true,
             },
           }
         );
       });
+
+      mm.add(
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          if (!mediaContainerRef.current) return;
+          gsap.fromTo(
+            mediaContainerRef.current,
+            { yPercent: 6 },
+            {
+              yPercent: -6,
+              ease: "none",
+              scrollTrigger: {
+                trigger: root,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.6,
+              },
+            }
+          );
+        }
+      );
+
+      mm.add(
+        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          if (!mediaContainerRef.current) return;
+          gsap.fromTo(
+            mediaContainerRef.current,
+            { yPercent: 2 },
+            {
+              yPercent: -2,
+              ease: "none",
+              scrollTrigger: {
+                trigger: root,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            }
+          );
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -75,6 +110,14 @@ export function SalonIntro() {
       className={styles.section}
       aria-labelledby="intro-heading"
     >
+      <div className="wrap">
+        <span
+          ref={hairlineRef}
+          className={styles.animatedHairline}
+          aria-hidden="true"
+        />
+      </div>
+
       <div className={`wrap ${styles.grid}`}>
         {/* Left 7 Columns: Editorial Copy & Hairline Specs */}
         <div className={styles.copyCol}>

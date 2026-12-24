@@ -51,13 +51,10 @@
   --status-success: #2c5e3b;
   --status-error: #9b2c2c;
 
-  /* Typography */
-  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
-  --font-serif: var(--font-display);
-  --font-body: var(--font-sans);
-  --font-headline: var(--font-display);
+  /* Typography aliases (--font-display, --font-sans, --font-mono set on <html> via next/font) */
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-headline: var(--font-display), Georgia, "Times New Roman", serif;
 
   /* CSS Blend Tokens */
   --blend-editorial: difference;

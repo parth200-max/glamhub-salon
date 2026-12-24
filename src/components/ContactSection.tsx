@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   MapPin,
   Clock,
@@ -14,8 +16,57 @@ import {
 import { SALON_INFO } from "@/data/salon";
 import styles from "./ContactSection.module.css";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function ContactSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [addressCopied, setAddressCopied] = useState(false);
+
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          "[data-visit-row]",
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: "[data-visit-ledger]",
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          "[data-visit-rule]",
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 0.75,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: "[data-visit-ledger]",
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleCopyAddress = async () => {
     try {
@@ -30,6 +81,7 @@ export function ContactSection() {
   return (
     <section
       id="visit"
+      ref={sectionRef}
       className={styles.section}
       aria-labelledby="visit-heading"
     >
@@ -66,8 +118,9 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className={styles.detailsCol}>
-            <div className={styles.detailItem}>
+          <div className={styles.detailsCol} data-visit-ledger>
+            <div className={styles.detailItem} data-visit-row>
+              <span className={styles.rowRule} data-visit-rule aria-hidden="true" />
               <div className={styles.detailLabel}>
                 <MapPin size={18} aria-hidden="true" />
                 <span className="mono-meta">ADDRESS</span>
@@ -102,7 +155,8 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className={styles.detailItem}>
+            <div className={styles.detailItem} data-visit-row>
+              <span className={styles.rowRule} data-visit-rule aria-hidden="true" />
               <div className={styles.detailLabel}>
                 <Clock size={18} aria-hidden="true" />
                 <span className="mono-meta">HOURS</span>
@@ -117,7 +171,8 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className={styles.detailItem}>
+            <div className={styles.detailItem} data-visit-row>
+              <span className={styles.rowRule} data-visit-rule aria-hidden="true" />
               <div className={styles.detailLabel}>
                 <Phone size={18} aria-hidden="true" />
                 <span className="mono-meta">PHONE &amp; SOCIAL</span>
