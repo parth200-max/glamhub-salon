@@ -1,0 +1,5 @@
+# Local development tooling and capture output
+.tools/
+.agents/skills/reanimate/scripts/node_modules/
+.reanimate/
+.DS_Store

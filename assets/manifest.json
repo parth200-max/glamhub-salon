@@ -1,0 +1,1032 @@
+{
+  "schema_version": 1,
+  "project": "GlamHub Salon",
+  "asset_policy": "Illustrations are not client work; real interior is intentionally unfilled.",
+  "generated_with": "Built-in image_gen.imagegen; exact model version not exposed",
+  "delivery_format": "WebP",
+  "avif_status": "Not generated; WebP baseline verified",
+  "assets": [
+    {
+      "id": "GH-01",
+      "title": "Hero editorial portrait",
+      "source_type": "generated",
+      "source": {
+        "tool": "image_gen.imagegen",
+        "master": "assets/editorial/masters/gh-01-hero-generated-v1.png",
+        "provenance": "assets/editorial/provenance/generation.json",
+        "sha256": "7ddc02fc8b002a4b3dc629fefac5e3985046c67dcda0888bbc833e320db0f66c"
+      },
+      "usage_rights": {
+        "status": "demo_use_authorized_by_user",
+        "basis": "Custom generation; applicable provider/account terms, not a stock licence.",
+        "release_or_receipt": null,
+        "production_approval": "pending",
+        "restrictions": [
+          "No actual-client, staff, salon-interior or treatment-result claim",
+          "No before/after or testimonial use",
+          "Visible illustrative disclosure required"
+        ]
+      },
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "alt_text": "Illustrative portrait of a woman with dark wavy hair against a warm sand backdrop.",
+      "intended_placement": "Hero — illustrative editorial only",
+      "is_actual_client_work": false,
+      "publish_status": "demo_illustration_only",
+      "disclosure": "Illustrative image — created for this demo, not GlamHub client work.",
+      "mobile_text_placement": "Outside photograph",
+      "desktop_text_safe_region": "Left 35%; verify contrast against final copy",
+      "replace_with": "Permission-cleared client-owned photograph",
+      "variants": [
+        {
+          "path": "assets/editorial/web/gh-01-hero-illustrative-desktop-768.webp",
+          "width": 768,
+          "height": 512,
+          "format": "webp",
+          "bytes": 22634,
+          "quality": 82,
+          "budget_bytes": 225280,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-01-hero-illustrative-desktop-1152.webp",
+          "width": 1152,
+          "height": 768,
+          "format": "webp",
+          "bytes": 51162,
+          "quality": 82,
+          "budget_bytes": 225280,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-01-hero-illustrative-desktop-1536.webp",
+          "width": 1536,
+          "height": 1024,
+          "format": "webp",
+          "bytes": 87436,
+          "quality": 82,
+          "budget_bytes": 225280,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-01-hero-illustrative-mobile-390.webp",
+          "width": 390,
+          "height": 488,
+          "format": "webp",
+          "bytes": 21932,
+          "quality": 82,
+          "budget_bytes": 133120,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 717,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-01-hero-illustrative-mobile-585.webp",
+          "width": 585,
+          "height": 731,
+          "format": "webp",
+          "bytes": 49460,
+          "quality": 82,
+          "budget_bytes": 133120,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 717,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-01-hero-illustrative-mobile-780.webp",
+          "width": 780,
+          "height": 975,
+          "format": "webp",
+          "bytes": 82540,
+          "quality": 82,
+          "budget_bytes": 133120,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 717,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        }
+      ],
+      "review": {
+        "status": "visually_reviewed_for_demo",
+        "notes": "Master and mobile crop reviewed; illustrative usage only. Recheck composition and text contrast in the actual page."
+      }
+    },
+    {
+      "id": "GH-02",
+      "title": "Haircut and styling close-up",
+      "source_type": "generated",
+      "source": {
+        "tool": "image_gen.imagegen",
+        "master": "assets/editorial/masters/gh-02-haircut-generated-v1.png",
+        "provenance": "assets/editorial/provenance/generation.json",
+        "sha256": "26aecc2d597ae4496b9a8b2f2d37f7855ccc274d8ec0bcd53c54ebe2cc3734b7"
+      },
+      "usage_rights": {
+        "status": "demo_use_authorized_by_user",
+        "basis": "Custom generation; applicable provider/account terms, not a stock licence.",
+        "release_or_receipt": null,
+        "production_approval": "pending",
+        "restrictions": [
+          "No actual-client, staff, salon-interior or treatment-result claim",
+          "No before/after or testimonial use",
+          "Visible illustrative disclosure required"
+        ]
+      },
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "alt_text": "Illustrative close-up of a comb shaping dark wavy hair beside a man’s temple.",
+      "intended_placement": "Haircut service introduction — illustration",
+      "is_actual_client_work": false,
+      "publish_status": "demo_illustration_only",
+      "disclosure": "Illustrative image — created for this demo, not GlamHub client work.",
+      "mobile_text_placement": "Outside photograph",
+      "desktop_text_safe_region": "Outside photograph",
+      "replace_with": "Permission-cleared client-owned photograph",
+      "variants": [
+        {
+          "path": "assets/editorial/web/gh-02-haircut-illustrative-desktop-480.webp",
+          "width": 480,
+          "height": 320,
+          "format": "webp",
+          "bytes": 17266,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-02-haircut-illustrative-desktop-800.webp",
+          "width": 800,
+          "height": 533,
+          "format": "webp",
+          "bytes": 46708,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-02-haircut-illustrative-desktop-1200.webp",
+          "width": 1200,
+          "height": 800,
+          "format": "webp",
+          "bytes": 95504,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-02-haircut-illustrative-mobile-390.webp",
+          "width": 390,
+          "height": 488,
+          "format": "webp",
+          "bytes": 27950,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 574,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-02-haircut-illustrative-mobile-585.webp",
+          "width": 585,
+          "height": 731,
+          "format": "webp",
+          "bytes": 62264,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 574,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-02-haircut-illustrative-mobile-780.webp",
+          "width": 780,
+          "height": 975,
+          "format": "webp",
+          "bytes": 100552,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 574,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        }
+      ],
+      "review": {
+        "status": "visually_reviewed_for_demo",
+        "notes": "Master and mobile crop reviewed; illustrative usage only. Recheck composition and text contrast in the actual page."
+      }
+    },
+    {
+      "id": "GH-03",
+      "title": "Balayage or colour detail",
+      "source_type": "generated",
+      "source": {
+        "tool": "image_gen.imagegen",
+        "master": "assets/editorial/masters/gh-03-colour-generated-v1.png",
+        "provenance": "assets/editorial/provenance/generation.json",
+        "sha256": "67e1c8b27449f1da5274a3cb06a767afd01b13ea5eb29b6cdeb721a0e0b293a6"
+      },
+      "usage_rights": {
+        "status": "demo_use_authorized_by_user",
+        "basis": "Custom generation; applicable provider/account terms, not a stock licence.",
+        "release_or_receipt": null,
+        "production_approval": "pending",
+        "restrictions": [
+          "No actual-client, staff, salon-interior or treatment-result claim",
+          "No before/after or testimonial use",
+          "Visible illustrative disclosure required"
+        ]
+      },
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "alt_text": "Illustrative rear three-quarter view of dark waves with caramel colour accents.",
+      "intended_placement": "Colour inspiration — not salon results",
+      "is_actual_client_work": false,
+      "publish_status": "demo_illustration_only",
+      "disclosure": "Illustrative image — created for this demo, not GlamHub client work.",
+      "mobile_text_placement": "Outside photograph",
+      "desktop_text_safe_region": "Outside photograph",
+      "replace_with": "Permission-cleared client-owned photograph",
+      "variants": [
+        {
+          "path": "assets/editorial/web/gh-03-colour-illustrative-desktop-480.webp",
+          "width": 480,
+          "height": 600,
+          "format": "webp",
+          "bytes": 33662,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1122,
+            "height": 1402
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-03-colour-illustrative-desktop-800.webp",
+          "width": 800,
+          "height": 1000,
+          "format": "webp",
+          "bytes": 101560,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1122,
+            "height": 1402
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-03-colour-illustrative-desktop-1122.webp",
+          "width": 1122,
+          "height": 1402,
+          "format": "webp",
+          "bytes": 143954,
+          "quality": 78,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1122,
+            "height": 1402
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-03-colour-illustrative-mobile-390.webp",
+          "width": 390,
+          "height": 488,
+          "format": "webp",
+          "bytes": 21588,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1121,
+            "height": 1402
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-03-colour-illustrative-mobile-585.webp",
+          "width": 585,
+          "height": 732,
+          "format": "webp",
+          "bytes": 52512,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1121,
+            "height": 1402
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-03-colour-illustrative-mobile-780.webp",
+          "width": 780,
+          "height": 976,
+          "format": "webp",
+          "bytes": 97200,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1121,
+            "height": 1402
+          },
+          "layout": "mobile"
+        }
+      ],
+      "review": {
+        "status": "visually_reviewed_for_demo",
+        "notes": "Master and mobile crop reviewed; illustrative usage only. Recheck composition and text contrast in the actual page."
+      }
+    },
+    {
+      "id": "GH-04",
+      "title": "Hair treatment texture",
+      "source_type": "generated",
+      "source": {
+        "tool": "image_gen.imagegen",
+        "master": "assets/editorial/masters/gh-04-treatment-generated-v1.png",
+        "provenance": "assets/editorial/provenance/generation.json",
+        "sha256": "5078b05c2a20340be9556ee2e70aff97bba09688d5bc23bff7c5f28e3411e5f9"
+      },
+      "usage_rights": {
+        "status": "demo_use_authorized_by_user",
+        "basis": "Custom generation; applicable provider/account terms, not a stock licence.",
+        "release_or_receipt": null,
+        "production_approval": "pending",
+        "restrictions": [
+          "No actual-client, staff, salon-interior or treatment-result claim",
+          "No before/after or testimonial use",
+          "Visible illustrative disclosure required"
+        ]
+      },
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "alt_text": "Illustrative detail of damp hair and conditioning cream on a textured towel.",
+      "intended_placement": "Hair treatment material study — illustration",
+      "is_actual_client_work": false,
+      "publish_status": "demo_illustration_only",
+      "disclosure": "Illustrative image — created for this demo, not GlamHub client work.",
+      "mobile_text_placement": "Outside photograph",
+      "desktop_text_safe_region": "Outside photograph",
+      "replace_with": "Permission-cleared client-owned photograph",
+      "variants": [
+        {
+          "path": "assets/editorial/web/gh-04-treatment-illustrative-desktop-480.webp",
+          "width": 480,
+          "height": 320,
+          "format": "webp",
+          "bytes": 24176,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-04-treatment-illustrative-desktop-800.webp",
+          "width": 800,
+          "height": 533,
+          "format": "webp",
+          "bytes": 55208,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-04-treatment-illustrative-desktop-1200.webp",
+          "width": 1200,
+          "height": 800,
+          "format": "webp",
+          "bytes": 97502,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-04-treatment-illustrative-mobile-390.webp",
+          "width": 390,
+          "height": 488,
+          "format": "webp",
+          "bytes": 29046,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 358,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-04-treatment-illustrative-mobile-585.webp",
+          "width": 585,
+          "height": 731,
+          "format": "webp",
+          "bytes": 53440,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 358,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-04-treatment-illustrative-mobile-780.webp",
+          "width": 780,
+          "height": 975,
+          "format": "webp",
+          "bytes": 76902,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 358,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        }
+      ],
+      "review": {
+        "status": "visually_reviewed_for_demo",
+        "notes": "Master and mobile crop reviewed; illustrative usage only. Recheck composition and text contrast in the actual page."
+      }
+    },
+    {
+      "id": "GH-05",
+      "title": "Nail art macro",
+      "source_type": "generated",
+      "source": {
+        "tool": "image_gen.imagegen",
+        "master": "assets/editorial/masters/gh-05-nails-generated-v1.png",
+        "provenance": "assets/editorial/provenance/generation.json",
+        "sha256": "b3ab72871bac1f5560c23575aa74a651eb3a03178a15f46ecdbb00b6affeaf59"
+      },
+      "usage_rights": {
+        "status": "demo_use_authorized_by_user",
+        "basis": "Custom generation; applicable provider/account terms, not a stock licence.",
+        "release_or_receipt": null,
+        "production_approval": "pending",
+        "restrictions": [
+          "No actual-client, staff, salon-interior or treatment-result claim",
+          "No before/after or testimonial use",
+          "Visible illustrative disclosure required"
+        ]
+      },
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "alt_text": "Illustrative close-up of terracotta and ivory nail art on a relaxed hand.",
+      "intended_placement": "Nail inspiration — not salon results",
+      "is_actual_client_work": false,
+      "publish_status": "demo_illustration_only",
+      "disclosure": "Illustrative image — created for this demo, not GlamHub client work.",
+      "mobile_text_placement": "Outside photograph",
+      "desktop_text_safe_region": "Outside photograph",
+      "replace_with": "Permission-cleared client-owned photograph",
+      "variants": [
+        {
+          "path": "assets/editorial/web/gh-05-nails-illustrative-desktop-480.webp",
+          "width": 480,
+          "height": 600,
+          "format": "webp",
+          "bytes": 25628,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1122,
+            "height": 1402
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-05-nails-illustrative-desktop-800.webp",
+          "width": 800,
+          "height": 1000,
+          "format": "webp",
+          "bytes": 62858,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1122,
+            "height": 1402
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-05-nails-illustrative-desktop-1122.webp",
+          "width": 1122,
+          "height": 1402,
+          "format": "webp",
+          "bytes": 103730,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1122,
+            "height": 1402
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-05-nails-illustrative-mobile-390.webp",
+          "width": 390,
+          "height": 488,
+          "format": "webp",
+          "bytes": 18286,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1121,
+            "height": 1402
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-05-nails-illustrative-mobile-585.webp",
+          "width": 585,
+          "height": 732,
+          "format": "webp",
+          "bytes": 37510,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1121,
+            "height": 1402
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-05-nails-illustrative-mobile-780.webp",
+          "width": 780,
+          "height": 976,
+          "format": "webp",
+          "bytes": 60092,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1121,
+            "height": 1402
+          },
+          "layout": "mobile"
+        }
+      ],
+      "review": {
+        "status": "visually_reviewed_for_demo",
+        "notes": "Master and mobile crop reviewed; illustrative usage only. Recheck composition and text contrast in the actual page."
+      }
+    },
+    {
+      "id": "GH-06",
+      "title": "Bridal makeup editorial",
+      "source_type": "generated",
+      "source": {
+        "tool": "image_gen.imagegen",
+        "master": "assets/editorial/masters/gh-06-bridal-generated-v1.png",
+        "provenance": "assets/editorial/provenance/generation.json",
+        "sha256": "cd3fbfe448ec3e91a0d2ed37e7c3e09771dbd8e742c502bf102c64e0cbd1b69e"
+      },
+      "usage_rights": {
+        "status": "demo_use_authorized_by_user",
+        "basis": "Custom generation; applicable provider/account terms, not a stock licence.",
+        "release_or_receipt": null,
+        "production_approval": "pending",
+        "restrictions": [
+          "No actual-client, staff, salon-interior or treatment-result claim",
+          "No before/after or testimonial use",
+          "Visible illustrative disclosure required"
+        ]
+      },
+      "dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "alt_text": "Illustrative bridal portrait with softly defined eye makeup, red fabric and a gold earring.",
+      "intended_placement": "Editorial concept only; bridal service confirmation required",
+      "is_actual_client_work": false,
+      "publish_status": "concept_only_service_unconfirmed",
+      "disclosure": "Illustrative image — created for this demo, not GlamHub client work.",
+      "mobile_text_placement": "Outside photograph",
+      "desktop_text_safe_region": "Outside photograph",
+      "replace_with": "Permission-cleared client-owned photograph",
+      "variants": [
+        {
+          "path": "assets/editorial/web/gh-06-bridal-illustrative-desktop-480.webp",
+          "width": 480,
+          "height": 600,
+          "format": "webp",
+          "bytes": 23496,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1122,
+            "height": 1402
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-06-bridal-illustrative-desktop-800.webp",
+          "width": 800,
+          "height": 1000,
+          "format": "webp",
+          "bytes": 59836,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1122,
+            "height": 1402
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-06-bridal-illustrative-desktop-1122.webp",
+          "width": 1122,
+          "height": 1402,
+          "format": "webp",
+          "bytes": 100862,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1122,
+            "height": 1402
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-06-bridal-illustrative-mobile-390.webp",
+          "width": 390,
+          "height": 488,
+          "format": "webp",
+          "bytes": 15846,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1121,
+            "height": 1402
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-06-bridal-illustrative-mobile-585.webp",
+          "width": 585,
+          "height": 732,
+          "format": "webp",
+          "bytes": 33268,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1121,
+            "height": 1402
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-06-bridal-illustrative-mobile-780.webp",
+          "width": 780,
+          "height": 976,
+          "format": "webp",
+          "bytes": 56936,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1121,
+            "height": 1402
+          },
+          "layout": "mobile"
+        }
+      ],
+      "review": {
+        "status": "visually_reviewed_for_demo",
+        "notes": "Master and mobile crop reviewed; illustrative usage only. Recheck composition and text contrast in the actual page."
+      }
+    },
+    {
+      "id": "GH-07",
+      "title": "Skincare treatment detail",
+      "source_type": "generated",
+      "source": {
+        "tool": "image_gen.imagegen",
+        "master": "assets/editorial/masters/gh-07-skincare-generated-v1.png",
+        "provenance": "assets/editorial/provenance/generation.json",
+        "sha256": "87c693d34f440714f2ba133b65ab09e7dd2b39dfc4b7e3971cce9d3b083dadf9"
+      },
+      "usage_rights": {
+        "status": "demo_use_authorized_by_user",
+        "basis": "Custom generation; applicable provider/account terms, not a stock licence.",
+        "release_or_receipt": null,
+        "production_approval": "pending",
+        "restrictions": [
+          "No actual-client, staff, salon-interior or treatment-result claim",
+          "No before/after or testimonial use",
+          "Visible illustrative disclosure required"
+        ]
+      },
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "alt_text": "Illustrative close-up of a cosmetic brush applying cream to a woman’s cheek.",
+      "intended_placement": "Facial service introduction — illustration",
+      "is_actual_client_work": false,
+      "publish_status": "demo_illustration_only",
+      "disclosure": "Illustrative image — created for this demo, not GlamHub client work.",
+      "mobile_text_placement": "Outside photograph",
+      "desktop_text_safe_region": "Outside photograph",
+      "replace_with": "Permission-cleared client-owned photograph",
+      "variants": [
+        {
+          "path": "assets/editorial/web/gh-07-skincare-illustrative-desktop-480.webp",
+          "width": 480,
+          "height": 320,
+          "format": "webp",
+          "bytes": 20820,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-07-skincare-illustrative-desktop-800.webp",
+          "width": 800,
+          "height": 533,
+          "format": "webp",
+          "bytes": 55776,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-07-skincare-illustrative-desktop-1200.webp",
+          "width": 1200,
+          "height": 800,
+          "format": "webp",
+          "bytes": 107406,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "layout": "desktop"
+        },
+        {
+          "path": "assets/editorial/web/gh-07-skincare-illustrative-mobile-390.webp",
+          "width": 390,
+          "height": 488,
+          "format": "webp",
+          "bytes": 26226,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 358,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-07-skincare-illustrative-mobile-585.webp",
+          "width": 585,
+          "height": 731,
+          "format": "webp",
+          "bytes": 59044,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 358,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        },
+        {
+          "path": "assets/editorial/web/gh-07-skincare-illustrative-mobile-780.webp",
+          "width": 780,
+          "height": 975,
+          "format": "webp",
+          "bytes": 95128,
+          "quality": 82,
+          "budget_bytes": 153600,
+          "within_budget": true,
+          "crop_source_pixels": {
+            "x": 358,
+            "y": 0,
+            "width": 819,
+            "height": 1024
+          },
+          "layout": "mobile"
+        }
+      ],
+      "review": {
+        "status": "visually_reviewed_for_demo",
+        "notes": "Master and mobile crop reviewed; illustrative usage only. Recheck composition and text contrast in the actual page."
+      }
+    },
+    {
+      "id": "GH-08",
+      "title": "Real salon interior",
+      "source_type": "client_required",
+      "source": null,
+      "usage_rights": {
+        "status": "awaiting_file_and_permission",
+        "release_or_receipt": null
+      },
+      "dimensions": null,
+      "alt_text": null,
+      "alt_text_brief": "Describe only the actual visible room after receipt; verify location.",
+      "intended_placement": "Visit / Inside GlamHub after verification",
+      "target_dimensions": {
+        "desktop": [
+          1920,
+          1080
+        ],
+        "mobile": [
+          960,
+          720
+        ]
+      },
+      "is_actual_client_work": null,
+      "publish_status": "blocked_pending_real_photo",
+      "fallback": "Text-led visit block; no synthetic or stock representation of the real salon",
+      "variants": []
+    }
+  ]
+}

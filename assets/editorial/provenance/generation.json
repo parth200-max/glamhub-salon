@@ -1,0 +1,79 @@
+[
+  {
+    "id": "GH-01",
+    "slug": "hero",
+    "tool": "image_gen.imagegen",
+    "model": "not exposed by tool",
+    "source_path": "/Users/parth/.codex/generated_images/01a2a46b-2224-7f20-99c1-aa6c84cda58c/exec-9f2f9b41-73a6-4646-95b0-4fa6db8b7cd7.png",
+    "master": "assets/editorial/masters/gh-01-hero-generated-v1.png",
+    "prompt": "Use case: photorealistic-natural. Asset type: illustrative editorial hero concept for GlamHub, a unisex salon website in Mumbai; this is not a real client, actual treatment result, or salon photograph. Create one premium beauty editorial photograph, landscape 3:2. An adult Indian woman with medium-brown skin, expressive natural dark wavy hair and a sophisticated understated sand-coloured blouse, in three-quarter profile looking off-frame, calm thoughtful expression rather than smiling at the camera. Subject occupies the right 55 percent, left 40 percent is uninterrupted matte warm sand studio backdrop with generous negative space for future HTML copy. Full crown and hair silhouette inside frame; shoulders visible, hands outside crop. Warm soft studio key light, subtle shadow falloff, visible natural pores, fine flyaway hairs, realistic individual strands and natural highlights, no skin smoothing or exaggerated glossy hair. Photographic 85mm portrait lens mood, rich but restrained colour, tactile linen. No text, logo, jewellery branding, products, gradients, picture frames or collage. Avoid plastic skin, generic smiling salon stock pose, front-facing symmetry, floating hair, impossible anatomy, pink gradients, beauty-retouch sheen. Composition must allow a separate 4:5 mobile crop around the subject, with mobile text placed outside the photograph.",
+    "source_type": "generated",
+    "is_actual_client_work": false
+  },
+  {
+    "id": "GH-02",
+    "slug": "haircut",
+    "tool": "image_gen.imagegen",
+    "model": "not exposed by tool",
+    "source_path": "/Users/parth/.codex/generated_images/01a2a46b-2224-7f20-99c1-aa6c84cda58c/exec-647ba9c2-e8c9-4ba2-96f6-1ff8d3b5fc88.png",
+    "master": "assets/editorial/masters/gh-02-haircut-generated-v1.png",
+    "prompt": "Create a single photorealistic premium Mumbai beauty editorial photograph for an illustrative salon demo. Not a real GlamHub client or actual treatment result. Warm directional studio light with deep soft shadows, nuanced medium-brown skin where visible with real pores and fine lines, natural hair texture, sophisticated styling, tactile neutral sand and brown environment. No words, logo, watermark, fake frames, collage, floating products, pink gradients, plastic skin or excessive smoothing. Anatomically correct hands if visible; believable physical contact and realistic tools. Landscape 3:2 intimate over-the-shoulder side view of an adult Indian man with expressive wavy dark hair receiving final comb styling; focus on textured temple, sideburn and hair, one stylist hand holding a simple comb correctly at the upper edge, face only partially visible, amber mirror reflection softly out of focus. No scissors, no front-facing pose. Hair must be convincingly rooted. Keep comb and key hair detail in central 60 percent for a tighter mobile crop.",
+    "source_type": "generated",
+    "is_actual_client_work": false
+  },
+  {
+    "id": "GH-03",
+    "slug": "colour",
+    "tool": "image_gen.imagegen",
+    "model": "not exposed by tool",
+    "source_path": "/Users/parth/.codex/generated_images/01a2a46b-2224-7f20-99c1-aa6c84cda58c/exec-22557683-ad9b-4e64-9b23-daa6ca35e65e.png",
+    "master": "assets/editorial/masters/gh-03-colour-generated-v1.png",
+    "prompt": "Create a single photorealistic premium Mumbai beauty editorial photograph for an illustrative salon demo. Not a real GlamHub client or actual treatment result. Warm directional studio light with deep soft shadows, nuanced medium-brown skin where visible with real pores and fine lines, natural hair texture, sophisticated styling, tactile neutral sand and brown environment. No words, logo, watermark, fake frames, collage, floating products, pink gradients, plastic skin or excessive smoothing. Anatomically correct hands if visible; believable physical contact and realistic tools. Portrait 4:5 rear three-quarter close-up of an adult woman's long dark brown waves with subtle caramel balayage, turn of shoulder and off-frame face, directional warm light grazing ribbons of real strands, natural irregular colour transition from dark roots to warm ends. Black or espresso fabric, muted sand background. No hands or tools. Expressive flowing curve of hair without airborne strands; no before/after.",
+    "source_type": "generated",
+    "is_actual_client_work": false
+  },
+  {
+    "id": "GH-04",
+    "slug": "treatment",
+    "tool": "image_gen.imagegen",
+    "model": "not exposed by tool",
+    "source_path": "/Users/parth/.codex/generated_images/01a2a46b-2224-7f20-99c1-aa6c84cda58c/exec-51617a6e-9698-4a91-a428-114ef7c68ca4.png",
+    "master": "assets/editorial/masters/gh-04-treatment-generated-v1.png",
+    "prompt": "Create a single photorealistic premium Mumbai beauty editorial photograph for an illustrative salon demo. Not a real GlamHub client or actual treatment result. Warm directional studio light with deep soft shadows, nuanced medium-brown skin where visible with real pores and fine lines, natural hair texture, sophisticated styling, tactile neutral sand and brown environment. No words, logo, watermark, fake frames, collage, floating products, pink gradients, plastic skin or excessive smoothing. Anatomically correct hands if visible; believable physical contact and realistic tools. Landscape 3:2 extreme editorial macro of a curved section of damp dark hair resting naturally over a folded oatmeal salon towel, a subtle thin trace of unbranded conditioning cream distributed along several strands, visible water beads, raking warm studio light, deep soft background. No faces, hands, bottles or medical claims. This is a material study, not a result photograph. Main strand detail in central half for mobile crop.",
+    "source_type": "generated",
+    "is_actual_client_work": false
+  },
+  {
+    "id": "GH-05",
+    "slug": "nails",
+    "tool": "image_gen.imagegen",
+    "model": "not exposed by tool",
+    "source_path": "/Users/parth/.codex/generated_images/01a2a46b-2224-7f20-99c1-aa6c84cda58c/exec-e71f17c3-2a03-413d-84b0-563bde48e6db.png",
+    "master": "assets/editorial/masters/gh-05-nails-generated-v1.png",
+    "prompt": "Create a single photorealistic premium Mumbai beauty editorial photograph for an illustrative salon demo. Not a real GlamHub client or actual treatment result. Warm directional studio light with deep soft shadows, nuanced medium-brown skin where visible with real pores and fine lines, natural hair texture, sophisticated styling, tactile neutral sand and brown environment. No words, logo, watermark, fake frames, collage, floating products, pink gradients, plastic skin or excessive smoothing. Anatomically correct hands if visible; believable physical contact and realistic tools. Portrait 4:5 photorealistic beauty macro of one adult woman's relaxed hand with medium-brown naturally textured skin resting on a matte brown stone ledge, four naturally curved fingers fully visible and thumb tucked plausibly out of view. Short almond nails with restrained terracotta, ivory and very fine dark linear accents; realistic cuticles, five-finger anatomy, individual natural nails with no merged shapes. Oblique top-down camera, warm raking light, focus on two nearest nails and gradual optical falloff. No rings, extra hands or floating products.",
+    "source_type": "generated",
+    "is_actual_client_work": false
+  },
+  {
+    "id": "GH-06",
+    "slug": "bridal",
+    "tool": "image_gen.imagegen",
+    "model": "not exposed by tool",
+    "source_path": "/Users/parth/.codex/generated_images/01a2a46b-2224-7f20-99c1-aa6c84cda58c/exec-3e751000-96d4-40d2-8c83-58e630a000d3.png",
+    "master": "assets/editorial/masters/gh-06-bridal-generated-v1.png",
+    "prompt": "Create a single photorealistic premium Mumbai beauty editorial photograph for an illustrative salon demo. Not a real GlamHub client or actual treatment result. Warm directional studio light with deep soft shadows, nuanced medium-brown skin where visible with real pores and fine lines, natural hair texture, sophisticated styling, tactile neutral sand and brown environment. No words, logo, watermark, fake frames, collage, floating products, pink gradients, plastic skin or excessive smoothing. Anatomically correct hands if visible; believable physical contact and realistic tools. Portrait 4:5 close beauty editorial of an adult Indian bride in a quiet three-quarter profile, eyes gently lowered, warm medium-brown skin with visible pores, understated luminous makeup, finely defined eyes, natural lip texture, an elegant deep red garment and one restrained antique-gold earring. Directional warm studio light with sophisticated deep shadow, calm expressive face, no smiling at camera, no overdone ornaments, no hands, no skin smoothing. This is a fictional bridal editorial, not a salon customer or advertised package.",
+    "source_type": "generated",
+    "is_actual_client_work": false
+  },
+  {
+    "id": "GH-07",
+    "slug": "skincare",
+    "tool": "image_gen.imagegen",
+    "model": "not exposed by tool",
+    "source_path": "/Users/parth/.codex/generated_images/01a2a46b-2224-7f20-99c1-aa6c84cda58c/exec-f4cecf1d-ac3e-4906-ad39-3db7063ff04f.png",
+    "master": "assets/editorial/masters/gh-07-skincare-generated-v1.png",
+    "prompt": "Create a single photorealistic premium Mumbai beauty editorial photograph for an illustrative salon demo. Not a real GlamHub client or actual treatment result. Warm directional studio light with deep soft shadows, nuanced medium-brown skin where visible with real pores and fine lines, natural hair texture, sophisticated styling, tactile neutral sand and brown environment. No words, logo, watermark, fake frames, collage, floating products, pink gradients, plastic skin or excessive smoothing. Anatomically correct hands if visible; believable physical contact and realistic tools. Landscape 3:2 intimate side-angle close-up of an adult Indian woman's cheek and temple during a gentle facial skincare illustration; closed eye, a fine translucent layer of cream on cheek and one clean soft cosmetic brush entering from outside the upper frame touching the cheek with believable contact. Warm studio light reveals natural pores, fine facial hairs and skin texture; oatmeal head wrap, neutral background. No hands visible, no needles, medical devices, treatment-result claims, before/after or airbrushed skin. Keep eye and cheek within central mobile-safe area.",
+    "source_type": "generated",
+    "is_actual_client_work": false
+  }
+]
