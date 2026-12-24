@@ -1,23 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Cormorant_Garamond,
-  Plus_Jakarta_Sans,
+  Instrument_Serif,
+  DM_Sans,
   JetBrains_Mono,
 } from "next/font/google";
 import "@/styles/globals.css";
 
-const cormorant = Cormorant_Garamond({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -55,7 +55,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${instrumentSerif.variable} ${dmSans.variable} ${jetbrains.variable}`}
     >
       <body>
         <div className="film-grain-overlay" aria-hidden="true" />

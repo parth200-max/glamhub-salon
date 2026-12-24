@@ -34,17 +34,49 @@
   z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
-.metaStrip {
+.eyebrowBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: -2px;
+}
+
+.eyebrowTop {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.eyebrowDash {
   display: inline-block;
-  padding: 6px 14px;
-  border: 1px solid rgba(212, 163, 115, 0.35);
-  border-radius: var(--radius-pill);
-  background-color: rgba(245, 239, 230, 0.06);
-  color: var(--ink-ivory-muted);
-  align-self: flex-start;
+  width: 24px;
+  height: 1px;
+  background-color: #c9a37c;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.eyebrowPrimary {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(232, 223, 213, 0.9);
+  line-height: 1.4;
+}
+
+.eyebrowSecondary {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: rgba(232, 223, 213, 0.55);
+  margin-top: 6px;
+  padding-left: 34px;
   line-height: 1.4;
 }
 
@@ -52,14 +84,15 @@
   display: flex;
   flex-direction: column;
   color: var(--ink-ivory);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
 }
 
 .lineMask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
 }
 
 .lineInner {

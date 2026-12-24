@@ -173,9 +173,17 @@ export function Hero({ onBookClick }: HeroProps) {
       <div className={`wrap ${styles.stage}`}>
         {/* Foreground Typography Plane */}
         <div ref={headlineWrapRef} className={styles.copyPlane}>
-          <p className={`mono-meta ${styles.metaStrip}`} data-hero-stagger>
-            UNISEX SALON &bull; GTB NAGAR / SION &bull; OPEN DAILY 10:00 AM – 9:00 PM
-          </p>
+          <div className={styles.eyebrowBlock} data-hero-stagger>
+            <p className={styles.eyebrowTop}>
+              <span className={styles.eyebrowDash} aria-hidden="true" />
+              <span className={styles.eyebrowPrimary}>
+                UNISEX SALON &middot; GTB NAGAR / SION
+              </span>
+            </p>
+            <p className={styles.eyebrowSecondary}>
+              OPEN DAILY &middot; 10:00 AM – 9:00 PM
+            </p>
+          </div>
 
           <h1 id="hero-heading" className={`display-xl ${styles.headline}`}>
             <span className={styles.lineMask}>

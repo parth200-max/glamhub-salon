@@ -124,11 +124,10 @@ export function GlamHubPage() {
               aria-label="Quick booking"
             >
               <div className={`wrap ${styles.mobileStickyInner}`}>
-                <span className={styles.mobileStickyLabel}>GlamHub · GTB Nagar</span>
                 <button
                   type="button"
                   onClick={scrollToBooking}
-                  className="btn btn-primary"
+                  className={`btn btn-primary ${styles.mobileStickyBtn}`}
                 >
                   Book Appointment
                   <ArrowRight size={16} aria-hidden="true" />
