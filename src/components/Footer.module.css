@@ -1,0 +1,137 @@
+.footer {
+  background-color: var(--surface-obsidian);
+  color: var(--ink-ivory);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  overflow: hidden;
+}
+
+.wordmarkBanner {
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 15vw, 11.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  padding-top: 8px;
+  color: rgba(246, 242, 234, 0.09);
+  user-select: none;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  padding-block: 40px;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.brandTitle {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink-on-dark);
+}
+
+.tagline {
+  font-size: 0.9375rem;
+  color: var(--ink-on-dark-muted);
+  max-width: 32ch;
+}
+
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-on-dark);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-on-dark);
+  text-decoration: none;
+  margin-top: 4px;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out;
+}
+
+.backToTop:hover {
+  background-color: rgba(246, 242, 234, 0.08);
+  border-color: var(--ink-on-dark);
+}
+
+.linkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.groupTitle {
+  color: var(--ink-on-dark-muted);
+}
+
+.linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  color: var(--ink-on-dark);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--surface-sand);
+  text-decoration: underline;
+}
+
+.bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metaLine {
+  font-size: 0.8125rem;
+  color: var(--ink-on-dark-muted);
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .top {
+    grid-template-columns: 1.2fr 0.9fr 1fr;
+    gap: 40px;
+  }
+
+  .bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backToTop {
+    transition: none;
+  }
+}

@@ -1,0 +1,102 @@
+:root {
+  /* Multi-Tone Editorial Surfaces */
+  --surface-obsidian: #14110f;
+  --surface-espresso-umber: #1e1916;
+  --surface-travertine: #e8dec8;
+  --surface-alabaster: #f7f3eb;
+  --surface-stone-pill: #ebe2d0;
+  --surface-linen: #ede4d3;
+  --surface-ivory-card: #faf7f2;
+  --surface-terracotta: #7c3626;
+  --surface-terracotta-hover: #642a1d;
+
+  /* Semantic Aliases */
+  --canvas-base: var(--surface-alabaster);
+  --surface-sand: var(--surface-linen);
+  --surface-sand-deep: #dfd4be;
+  --surface-paper: var(--surface-ivory-card);
+  --surface-espresso: #1c1815;
+
+  --bg-ivory: var(--surface-alabaster);
+  --bg-sand: var(--surface-linen);
+  --bg-sand-soft: var(--surface-linen);
+  --bg-paper: var(--surface-ivory-card);
+  --bg-dark: var(--surface-obsidian);
+
+  /* Ink */
+  --ink-espresso: #1c1815;
+  --ink-muted: #524a42;
+  --ink-primary: var(--ink-espresso);
+  --ink-secondary: var(--ink-muted);
+  --ink-ivory: #f5efe6;
+  --ink-ivory-muted: #d4c8b8;
+  --ink-on-dark: var(--ink-ivory);
+  --ink-on-dark-muted: var(--ink-ivory-muted);
+
+  /* Accents & Hairlines */
+  --accent-bronze: #8c6d53;
+  --accent-bronze-hover: #735740;
+  --accent-champagne: #d4a373;
+  --accent-terracotta: var(--surface-terracotta);
+  --accent-terracotta-hover: var(--surface-terracotta-hover);
+  --accent-terracotta-soft: rgba(124, 54, 38, 0.12);
+  --border-hairline: #d8cfc0;
+  --border-bronze-hairline: #b89f82;
+  --border-dark-hairline: rgba(245, 239, 230, 0.14);
+  --border-subtle: var(--border-hairline);
+  --border-control: rgba(28, 24, 21, 0.28);
+  --border-on-dark: var(--border-dark-hairline);
+
+  /* Semantic States */
+  --status-success: #2c5e3b;
+  --status-error: #9b2c2c;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-serif);
+  --font-body: var(--font-sans);
+
+  /* CSS Blend Tokens */
+  --blend-editorial: difference;
+  --blend-multiply: multiply;
+  --blend-caustic: soft-light;
+
+  /* Radii */
+  --radius-media: 16px;
+  --radius-arch: 999px 999px 20px 20px;
+  --radius-control: 6px;
+  --radius-pill: 999px;
+
+  /* Layout & Spacing */
+  --max-width: 1320px;
+  --gutter: 20px;
+  --header-height: 76px;
+  --section-space: clamp(4.5rem, 7.5vw, 8rem);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-media: 260ms;
+  --duration-enter: 600ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 48px;
+    --header-height: 84px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 64px;
+  }
+}
